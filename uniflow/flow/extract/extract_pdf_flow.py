@@ -1,4 +1,3 @@
-"""Extract PDF Flow."""
 
 from typing import Any, Dict, Sequence
 
@@ -11,7 +10,6 @@ from uniflow.op.model.cv.model import CvModel
 
 
 class ExtractPDFFlow(Flow):
-    """Extract PDF Flow Class."""
 
     TAG = EXTRACT
 
@@ -35,15 +33,4 @@ class ExtractPDFFlow(Flow):
         self._split_op = SplitterOpsFactory.get(splitter_config)
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_pdf_op(nodes)
-        nodes = self._process_pdf_op(nodes)
-        nodes = self._split_op(nodes)
-        return nodes
+        pass

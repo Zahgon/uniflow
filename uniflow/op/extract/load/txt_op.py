@@ -1,4 +1,3 @@
-"""Extract txt op."""
 
 import copy
 from typing import Sequence
@@ -9,7 +8,6 @@ from uniflow.op.op import Op
 
 
 class ExtractTxtOp(Op):
-    """Extract txt Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.

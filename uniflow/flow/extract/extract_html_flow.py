@@ -1,4 +1,3 @@
-"""Extract HTML flow."""
 
 from typing import Callable, Sequence
 
@@ -12,7 +11,6 @@ from uniflow.op.extract.split.splitter_factory import SplitterOpsFactory
 
 
 class ExtractHTMLFlow(Flow):
-    """Extract HTML Flow Class."""
 
     TAG = EXTRACT
 
@@ -33,17 +31,4 @@ class ExtractHTMLFlow(Flow):
             )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Extract HTML Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_html_op(nodes)
-        nodes = self._process_html_op(nodes)
-        nodes = self._split_op(nodes)
-        if self._post_extract_op:
-            nodes = self._post_extract_op(nodes)
-        return nodes
+        pass

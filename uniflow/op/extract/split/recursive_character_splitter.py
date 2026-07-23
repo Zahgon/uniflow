@@ -1,4 +1,3 @@
-"""Recursive character split op."""
 
 import copy
 import re
@@ -11,7 +10,6 @@ from uniflow.op.op import Op
 
 
 class RecursiveCharacterSplitter(Op):
-    """Recursive character splitter class."""
 
     default_chunk_size = 1024
     default_chunk_overlap_size = 32
@@ -39,7 +37,6 @@ class RecursiveCharacterSplitter(Op):
         """
         super().__init__(name)
 
-        # Set up the splitter configuration
         self._chunk_size = splitterConfig["max_chunk_size"] or self.default_chunk_size
         self._separators = (
             ("separators" in splitterConfig and splitterConfig["separators"])
@@ -47,7 +44,6 @@ class RecursiveCharacterSplitter(Op):
         ).split("|")
         print(f"Separators: {self._separators}")
 
-        # Set up the splitter configuration for recursive splitting
         self._chunk_overlap_size = (
             "chunk_overlap_size" in splitterConfig
             and splitterConfig["chunk_overlap_size"]
@@ -71,10 +67,7 @@ class RecursiveCharacterSplitter(Op):
         )  # Setup encoder for token-based splitting
 
     def _get_length(self, text: str) -> int:
-        """Return the length of the text, either in characters or tokens."""
-        if self._splitting_mode == "token":
-            return len(self._encoder.encode(text))
-        return len(text)
+        pass
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.
@@ -100,121 +93,7 @@ class RecursiveCharacterSplitter(Op):
         return output_nodes
 
     def _recursive_splitter(self, text: str, separators: List[str]) -> List[str]:
-        """Split incoming text and return chunks.
-
-        It takes in the large text then tries to split it by the first character \n\n. If the first split by \n\n is
-        still large then it moves to the next character which is \n and tries to split by it. If it is still larger
-        than our specified chunk size it moves to the next character in the set until we get a split that is less than
-        our specified chunk size. The default separators list is ["\n\n", "\n", " ", ""])
-
-        Args:
-            text (str): Text to split.
-            separators(List[str]): separators for split.
-
-        Returns:
-            List[str]: Chunks after split.
-        """
-        final_chunks, next_separators = [], []
-
-        if len(separators) == 0:
-            return final_chunks
-
-        # Get current and next separators
-        cur_separator = separators[-1]
-        for i, _s in enumerate(separators):
-            _separator = re.escape(_s)
-            if _s == "":
-                cur_separator = _s
-                break
-            if re.search(_separator, text):
-                cur_separator = _s
-                next_separators = separators[(i + 1) :]
-                break
-
-        # Splited by current separator firstly
-        cur_separator = (
-            cur_separator if self._is_separator_regex else re.escape(cur_separator)
-        )
-        splits = [s for s in re.split(cur_separator, text) if s != ""]
-
-        # Then go merging things, recursively splitting longer texts.
-        _tmp_splits = []
-        merge_separator = "" if self._keep_separator else _separator
-        for s in splits:
-            if self._get_length(s) <= self._chunk_size:
-                _tmp_splits.append(s)
-            else:
-                # merge splitted texts into a chunk
-                if _tmp_splits:
-                    merged_text = self._merge_splits(_tmp_splits, merge_separator)
-                    final_chunks.extend(merged_text)
-                    # reset tmp_splits
-                    _tmp_splits = []
-
-                # recursively split using next separators
-                if not next_separators:
-                    final_chunks.append(s)
-                else:
-                    other_info = self._recursive_splitter(s, next_separators)
-                    final_chunks.extend(other_info)
-
-        if _tmp_splits:
-            merged_text = self._merge_splits(_tmp_splits, merge_separator)
-            final_chunks.extend(merged_text)
-
-        return final_chunks
+        pass
 
     def _merge_splits(self, splits: Iterable[str], separator: str) -> List[str]:
-        """Combine these smaller pieces into medium size chunks.
-
-        Args:
-            splits (Iterable[str]): Smaller pieces before merge.
-            separator (str): Separator for merge.
-
-        Returns:
-            List[str]: Merged medium size chunks.
-        """
-        separator_len = self._get_length(separator)  # Use _get_length for separator
-
-        docs, total = [], 0
-        current_doc: List[str] = []
-        for s in splits:
-            _len = self._get_length(s)  # Use _get_length for split length
-            current_length = (
-                total + _len + (separator_len if len(current_doc) > 0 else 0)
-            )
-
-            if current_length > self._chunk_size:
-                if total > self._chunk_size:
-                    print(
-                        f"Created a chunk of size {total}, "
-                        f"which is longer than the specified {self._chunk_size}"
-                    )
-                if len(current_doc) > 0:
-                    doc = separator.join(current_doc).strip()
-                    if doc is not None:
-                        docs.append(doc)
-
-                    # Keep on popping if:
-                    # - we have a larger chunk than in the chunk overlap
-                    # - or if we still have any chunks and the length is long
-                    while total > self._chunk_overlap_size or (
-                        current_length > self._chunk_size and total > 0
-                    ):
-                        popped_length = self._get_length(
-                            current_doc[0]
-                        )  # Adjust pop length calculation
-                        total -= popped_length + (
-                            separator_len if len(current_doc) > 1 else 0
-                        )
-                        current_doc = current_doc[1:]
-
-            current_doc.append(s)
-            total += _len + (separator_len if len(current_doc) > 1 else 0)
-
-        doc = separator.join(current_doc).strip()
-
-        if doc is not None:
-            docs.append(doc)
-
-        return docs
+        pass

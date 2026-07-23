@@ -1,4 +1,3 @@
-"""Reduce operation module."""
 
 from typing import Any, Callable, Mapping, Sequence, Tuple
 
@@ -7,7 +6,6 @@ from uniflow.op.op import Op
 
 
 class ReduceOp(Op):
-    """Reduce Operation."""
 
     def __init__(
         self,

@@ -1,4 +1,3 @@
-"""Extract, Transform and Pipeline config module."""
 
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Optional
@@ -21,14 +20,10 @@ from uniflow.op.model.model_config import (
     SageMakerModelConfig,
 )
 
-###########################################################
-#                   All Extract Configs                   #
-###########################################################
 
 
 @dataclass
 class SplitterConfig:
-    """Splitter Config Class."""
 
     min_chunk_size: int = 3
     max_chunk_size: Optional[int] = None
@@ -38,7 +33,6 @@ class SplitterConfig:
 
 @dataclass
 class ExtractConfig:
-    """Extract Config Class."""
 
     flow_name: str
     num_thread: int = 1
@@ -51,7 +45,6 @@ class ExtractConfig:
 
 @dataclass
 class ExtractGmailConfig(ExtractConfig):
-    """Extract Txt Config Class."""
 
     flow_name: str = "ExtractGmailFlow"
     credentials_path: str = ""
@@ -60,7 +53,6 @@ class ExtractGmailConfig(ExtractConfig):
 
 @dataclass
 class ExtractTxtConfig(ExtractConfig):
-    """Extract Txt Config Class."""
 
     flow_name: str = "ExtractTxtFlow"
     splitter_config: SplitterConfig = field(default_factory=SplitterConfig)
@@ -68,7 +60,6 @@ class ExtractTxtConfig(ExtractConfig):
 
 @dataclass
 class ExtractPDFConfig(ExtractConfig):
-    """Nougat Config Class."""
 
     flow_name: str = "ExtractPDFFlow"
     model_config: ModelConfig = field(default_factory=NougatModelConfig)
@@ -77,7 +68,6 @@ class ExtractPDFConfig(ExtractConfig):
 
 @dataclass
 class ExtractImageConfig(ExtractConfig):
-    """Extract Image Config Class"""
 
     flow_name: str = "ExtractImageFlow"
     model_config: ModelConfig = field(default_factory=LayoutModelConfig())
@@ -86,7 +76,6 @@ class ExtractImageConfig(ExtractConfig):
 
 @dataclass
 class ExtractMarkdownConfig(ExtractConfig):
-    """Extract Markdown Config Class."""
 
     flow_name: str = "ExtractMarkdownFlow"
     splitter: str = MARKDOWN_HEADER_SPLITTER
@@ -94,27 +83,21 @@ class ExtractMarkdownConfig(ExtractConfig):
 
 @dataclass
 class ExtractIpynbConfig(ExtractConfig):
-    """Extract ipynb Config Class."""
 
     flow_name: str = "ExtractIpynbFlow"
 
 
 @dataclass
 class ExtractHTMLConfig(ExtractConfig):
-    """Extract HTML Config Class."""
 
     flow_name: str = "ExtractHTMLFlow"
     splitter: str = PARAGRAPH_SPLITTER
 
 
-###########################################################
-#                   All Transform Configs                 #
-###########################################################
 
 
 @dataclass
 class TransformConfig:
-    """Transform Base Config Class."""
 
     flow_name: str
     model_config: ModelConfig = field(default_factory=ModelConfig)
@@ -144,7 +127,6 @@ class TransformConfig:
 
 @dataclass
 class TransformSummaryConfig(TransformConfig):
-    """Transform Summary Config Class."""
 
     flow_name: str = "TransformOpenAIFlow"
     model_config: ModelConfig = field(default_factory=OpenAIModelConfig)
@@ -170,7 +152,6 @@ class TransformSummaryConfig(TransformConfig):
 
 @dataclass
 class TransformGmailSpamConfig(TransformConfig):
-    """Transform Google Config Class."""
 
     flow_name: str = "TransformGoogleFlow"
     model_config: ModelConfig = field(default_factory=GoogleModelConfig)
@@ -206,7 +187,6 @@ Prize Notification Team""",
 
 @dataclass
 class TransformGoogleConfig(TransformConfig):
-    """Transform Google Config Class."""
 
     flow_name: str = "TransformGoogleFlow"
     model_config: ModelConfig = field(default_factory=GoogleModelConfig)
@@ -214,7 +194,6 @@ class TransformGoogleConfig(TransformConfig):
 
 @dataclass
 class TransformOpenAIConfig(TransformConfig):
-    """Transform OpenAI Config Class."""
 
     flow_name: str = "TransformOpenAIFlow"
     model_config: ModelConfig = field(default_factory=OpenAIModelConfig)
@@ -223,7 +202,6 @@ class TransformOpenAIConfig(TransformConfig):
 
 @dataclass
 class TransformAzureOpenAIConfig(TransformConfig):
-    """Transform Azure OpenAI Config Class."""
 
     flow_name: str = "TransformAzureOpenAIFlow"
     model_config: ModelConfig = field(default_factory=AzureOpenAIModelConfig)
@@ -231,7 +209,6 @@ class TransformAzureOpenAIConfig(TransformConfig):
 
 @dataclass
 class TransformHuggingFaceConfig(TransformConfig):
-    """Transform Hugging Face Config Class."""
 
     flow_name: str = "TransformHuggingFaceFlow"
     model_config: ModelConfig = field(default_factory=HuggingfaceModelConfig)
@@ -239,7 +216,6 @@ class TransformHuggingFaceConfig(TransformConfig):
 
 @dataclass
 class TransformQAHuggingFaceConfig(TransformConfig):
-    """Transform Hugging Face Config Class for raw response format."""
 
     flow_name: str = "TransformHuggingFaceFlow"
     model_config: ModelConfig = field(
@@ -273,12 +249,8 @@ class TransformQAHuggingFaceConfig(TransformConfig):
 
 @dataclass
 class TransformQAHuggingFaceJsonFormatConfig(TransformConfig):
-    """Transform Hugging Face QA Config Class for Json response format."""
 
     flow_name: str = "TransformHuggingFaceFlow"
-    # model will start generating response starting from
-    # question, so the response start key is question.
-    # this is very important for the model to generate valid json response.
     model_config: ModelConfig = field(
         default_factory=lambda: HuggingfaceModelConfig(
             response_start_key="question", response_format={"type": "json_object"}
@@ -310,7 +282,6 @@ class TransformQAHuggingFaceJsonFormatConfig(TransformConfig):
 
 @dataclass
 class TransformLMQGConfig(TransformConfig):
-    """Transform LMQG Config Class."""
 
     flow_name: str = "TransformLMQGFlow"
     prompt_template: PromptTemplate = field(
@@ -321,7 +292,6 @@ class TransformLMQGConfig(TransformConfig):
 
 @dataclass
 class TransformCopyConfig(TransformConfig):
-    """Transform Linear Config Class."""
 
     flow_name: str = "TransformCopyFlow"
     prompt_template: PromptTemplate = field(
@@ -430,12 +400,8 @@ class TransformForClusteringOpenAIGPT4Config:
     )
 
 
-###########################################################
-#                   All AutoRater Config                  #
-###########################################################
 @dataclass
 class RaterConfig:
-    """Rater Config Class."""
 
     flow_name: str = "RaterFlow"
     model_config: ModelConfig = field(default_factory=ModelConfig)
@@ -445,8 +411,6 @@ class RaterConfig:
 
     def __post_init__(self):
         """Post-initialization to perform label check."""
-        # Add label to the end of instruction to help produce more consistent response label.
-        # If {label_list} {label2score} not in prompt_template, it won't cause error
         self.prompt_template.instruction = str(self.prompt_template.instruction).format(
             label_list=str(list(self.label2score.keys())),
             label2score=str(list(self.label2score.items())),
@@ -462,8 +426,6 @@ class RaterConfig:
             )
         if missing_labels:
             print(f"The label2score label {missing_labels} not in example label.")
-        # batch_size must be divisible by num_return_sequences for HuggingfaceModelConfig only
-        # This might need to be extended to other model configs in the future.
         if isinstance(self.model_config, HuggingfaceModelConfig):
             if (
                 self.model_config.batch_size % self.model_config.num_return_sequences
@@ -475,45 +437,11 @@ class RaterConfig:
                 )
 
     def check_labels(self) -> Dict[str, list]:
-        """
-        Check if every label in the prompt_template's examples is a key in label2score.
-
-        Returns:
-            Dict: Incompatible Keys, fields:
-                missing_labels (List[str]): labels in label2score but not in examples, this may cause performance loss.
-                unexpected_labels (List[str]): labels in examples but not in label2score, this cause ValueError.
-        """
-        example_labels = set()
-        label2score_labels = set()
-        # Check if prompt_template has examples
-        if self.prompt_template.few_shot_prompt:
-            for example in self.prompt_template.few_shot_prompt:
-                example_labels.add(example.label)
-            label2score_labels = set(self.label2score.keys())
-        missing_labels = label2score_labels - example_labels
-        unexpected_labels = example_labels - label2score_labels
-        return {
-            "missing_labels": list(missing_labels),
-            "unexpected_labels": list(unexpected_labels),
-        }
+        pass
 
 
 @dataclass
 class RaterForClassificationOpenAIGPT4Config(RaterConfig):
-    """
-    The configuration primarily focuses on setting up the parameters for utilizing GPT-4 to evaluate the
-    correctness of answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the GPT-4 model. Includes model name ("gpt-4"),
-                                    the server ("OpenAIModelServer"), number of calls (1), temperature (0),
-                                    and the response format (plain text).
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"Yes": 1.0, "No": 0.0}.
-        prompt_template (PromptTemplate): Template for guided prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(
         default_factory=lambda: OpenAIModelConfig(
@@ -557,19 +485,6 @@ class RaterForClassificationOpenAIGPT4Config(RaterConfig):
 
 @dataclass
 class RaterForClassificationOpenAIGPT3p5Config(RaterConfig):
-    """
-    The configuration primarily focuses on setting up the parameters for utilizing GPT-3.5 to evaluate the
-    correctness of answers in relation to given questions and contexts.
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the GPT-3.5 model. Includes model name ("gpt-3.5-turbo-1106"),
-                                    the server ("OpenAIModelServer"), number of calls (1), temperature (0),
-                                    and the response format (plain text).
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"Yes": 1.0, "No": 0.0}.
-        prompt_template (PromptTemplate): Template for guided prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(
         default_factory=lambda: OpenAIModelConfig(
@@ -619,20 +534,6 @@ class RaterForClassificationOpenAIGPT3p5Config(RaterConfig):
 
 @dataclass
 class RaterForClassificationBedrockClaudeConfig(RaterConfig):
-    """Rater classification Bedrock Claude Config Class.
-    The configuration primarily focuses on setting up the parameters for utilizing Bedrock to evaluate the
-    correctness of answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the Bedrock model. Includes aws_region ("us-west-2"), aws_profile ("default"),
-        aws_access_key_id, aws_secret_key_id, aws_secret_access_key, aws_session_token, batch_size(1),
-        model name ("anthropic.claude-v2"), batch_size (1), the server ("BedrockModelServer"), and the model_kwargs.
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"Yes": 1.0, "No": 0.0}.
-        prompt_template (PromptTemplate): Template for prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(default_factory=BedrockModelConfig)
     label2score: Dict[str, float] = field(
@@ -668,19 +569,6 @@ class RaterForClassificationBedrockClaudeConfig(RaterConfig):
 
 @dataclass
 class RaterForClassificationSageMakerEndpointConfig(RaterConfig):
-    """Rater classification SageMaker Endpoint Config Class.
-    The configuration primarily focuses on setting up the parameters for utilizing SageMaker ENdpoint to evaluate the
-    correctness of answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the SageMaker model. Includes aws_region ("us-west-2"), aws_profile ("default"),
-        aws_access_key_id, aws_secret_key_id, aws_secret_access_key, aws_session_token, and the model_kwargs.
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"Yes": 1.0, "No": 0.0}.
-        prompt_template (PromptTemplate): Template for prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               answer, label, and explanation for each case.
-    """
 
     flow_name: str = "RaterFlow"
     model_config: ModelConfig = field(default_factory=SageMakerModelConfig)
@@ -718,20 +606,6 @@ class RaterForClassificationSageMakerEndpointConfig(RaterConfig):
 
 @dataclass
 class RaterForClassificationHuggingfaceConfig(RaterConfig):
-    """
-    The configuration primarily focuses on setting up the parameters for utilizing Huggingface model to
-    evaluate the correctness of answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the huggingeface model. Includes model_name("mistralai/Mistral-7B-Instruct-v0"),
-                                    model_server ("HuggingfaceModelServer"), batch_size (1), neuron (False),
-                                    load_in_4bit (False), load_in_8bit (True)
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"Yes": 1.0, "No": 0.0}.
-        guided_prompt_template (GuidedPrompt): Template for guided prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(
         default_factory=HuggingfaceModelConfig(
@@ -769,21 +643,6 @@ class RaterForClassificationHuggingfaceConfig(RaterConfig):
 
 @dataclass
 class RaterForGeneratedAnswerOpenAIGPT4Config(RaterConfig):
-    """
-    The configuration primarily focuses on setting up the parameters for utilizing GPT-4 to compare the
-    correctness of generated answers with grounding answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the GPT-4 model. Includes model name ("gpt-4"),
-                                    the server ("OpenAIModelServer"), number of calls (1), temperature (0),
-                                    and the response format (plain text).
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {"accept": 1.0,
-                                        "equivalent": 0.0, "reject": -1.0}.
-        prompt_template (PromptTemplate): Template for guided prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               grounding answer, generated answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(
         default_factory=lambda: OpenAIModelConfig(
@@ -825,21 +684,6 @@ class RaterForGeneratedAnswerOpenAIGPT4Config(RaterConfig):
 
 @dataclass
 class RaterForGeneratedAnswerOpenAIGPT3p5Config(RaterConfig):
-    """
-    The configuration primarily focuses on setting up the parameters for utilizing GPT-3.5 to evaluate the
-    correctness of answers in relation to given questions and contexts.
-
-    Attributes:
-        flow_name (str): Name of the rating flow, default is "RaterFlow".
-        model_config (ModelConfig): Configuration for the GPT-3.5 model. Includes model name ("gpt-3-turbo-1106"),
-                                    the server ("OpenAIModelServer"), number of calls (1), temperature (0),
-                                    and the response format (plain text).
-        label2score (Dict[str, float]): Mapping of labels to scores, default is {
-                                        "accept": 1.0, "equivalent": 0.0, "reject": -1.0}.
-        prompt_template (PromptTemplate): Template for guided prompts used in rating. Includes instructions
-                                               for rating, along with examples that detail the context, question,
-                                               grounding answer, generated answer, label, and explanation for each case.
-    """
 
     model_config: ModelConfig = field(
         default_factory=lambda: OpenAIModelConfig(
@@ -903,12 +747,8 @@ class RaterForGeneratedAnswerOpenAIGPT3p5Config(RaterConfig):
     )
 
 
-###########################################################
-#                    Pipeline Config                      #
-###########################################################
 @dataclass
 class PipelineConfig:
-    """MultiFlowsPipeline Config Class."""
 
     extract_config: ExtractConfig = field(default_factory=ExtractConfig)
     transform_config: TransformConfig = field(default_factory=TransformConfig)

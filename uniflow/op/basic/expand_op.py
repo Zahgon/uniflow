@@ -1,4 +1,3 @@
-"""Expand operation module."""
 
 from typing import Any, Callable, Mapping, Sequence
 
@@ -7,7 +6,6 @@ from uniflow.op.op import Op
 
 
 class ExpandOp(Op):
-    """Expand Operation."""
 
     def __init__(
         self, name: str, fn: Callable[[Mapping[str, Any]], Sequence[Mapping[str, Any]]]

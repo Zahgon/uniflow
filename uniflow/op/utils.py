@@ -1,4 +1,3 @@
-"""ops utils"""
 
 import logging
 import os
@@ -10,32 +9,8 @@ logger.setLevel(logging.INFO)
 
 
 def get_op_scope_name(name: str) -> str:
-    """Get op scope name.
-
-    Args:
-        name (str): Name of the op.
-
-    Returns:
-        str: Op scope name.
-    """
-    return "/".join(OPS_SCOPE + [name])
+    pass
 
 
 def check_path_exists(save_path: str) -> None:
-    """Check if path exists, if not create it.
-
-    Args:
-        save_path (str): Path to check.
-
-    Returns:
-        None: Nothing.
-    """
-    if not os.path.exists(save_path):
-        try:
-            # Create the directory and any missing parent directories
-            os.makedirs(save_path)
-            logger.info("Directory %s created successfully.", save_path)
-        except OSError as e:
-            logger.info("Error creating directory %s: %s", save_path, e)
-    else:
-        logger.info("Directory %s already exists.", save_path)
+    pass

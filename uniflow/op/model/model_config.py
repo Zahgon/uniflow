@@ -1,4 +1,3 @@
-"""Model config module."""
 
 import os
 from dataclasses import dataclass, field
@@ -7,7 +6,6 @@ from typing import Any, Dict
 
 @dataclass
 class ModelConfig:
-    """Model Config Class."""
 
     model_name: str = "gpt-3.5-turbo-1106"
     model_server: str = "OpenAIModelServer"
@@ -15,7 +13,6 @@ class ModelConfig:
 
 @dataclass
 class GoogleModelConfig(ModelConfig):
-    """Google Model Config Class."""
 
     model_name: str = "models/gemini-1.0-pro-001"
     model_server: str = "GoogleModelServer"
@@ -29,7 +26,6 @@ class GoogleModelConfig(ModelConfig):
 
 @dataclass
 class GoogleMultiModalModelConfig(GoogleModelConfig):
-    """Google MultiModal Model Config Class."""
 
     model_name: str = "gemini-pro-vision"
     model_server: str = "GoogleMultiModalModelServer"
@@ -37,7 +33,6 @@ class GoogleMultiModalModelConfig(GoogleModelConfig):
 
 @dataclass
 class OpenAIModelConfig(ModelConfig):
-    """OpenAI Model Config Class."""
 
     model_server: str = "OpenAIModelServer"
     num_call: int = 1
@@ -48,7 +43,6 @@ class OpenAIModelConfig(ModelConfig):
 
 @dataclass
 class AzureOpenAIModelConfig:
-    """Azure OpenAI Model Config Class."""
 
     api_key: str = os.getenv("AZURE_API_KEY")
     azure_endpoint: str = os.getenv("AZURE_ENDPOINT")
@@ -63,7 +57,6 @@ class AzureOpenAIModelConfig:
 
 @dataclass
 class HuggingfaceModelConfig(ModelConfig):
-    """Huggingface Model Config Class."""
 
     model_name: str = "mistralai/Mistral-7B-Instruct-v0.2"
     batch_size: int = 1
@@ -83,7 +76,6 @@ class HuggingfaceModelConfig(ModelConfig):
 
 @dataclass
 class LMQGModelConfig(ModelConfig):
-    """LMQG Model Config Class."""
 
     model_name: str = "lmqg/t5-base-squad-qg-ae"
     batch_size: int = 1
@@ -92,7 +84,6 @@ class LMQGModelConfig(ModelConfig):
 
 @dataclass
 class NougatModelConfig(ModelConfig):
-    """Nougat Model Config Class."""
 
     model_name: str = "facebook/nougat-small"
     batch_size: int = 2
@@ -101,7 +92,6 @@ class NougatModelConfig(ModelConfig):
 
 @dataclass
 class UnstructuredModelConfig(ModelConfig):
-    """Unstructured Model Config Class"""
 
     model_name: str = "unstructuredio/online"
     api_key: str = os.getenv("UNSTRUCTURED_API_KEY")
@@ -111,7 +101,6 @@ class UnstructuredModelConfig(ModelConfig):
 
 @dataclass
 class LlamaParseModelConfig(ModelConfig):
-    """Llama Parse Model Config Class"""
 
     model_name: str = "LlamaIndex/LlamaParse"
     api_key: str = os.getenv("AZURE_API_KEY")
@@ -124,7 +113,6 @@ class LlamaParseModelConfig(ModelConfig):
 
 @dataclass
 class OpenParserModelConfig(ModelConfig):
-    """Open Parser Model Config"""
 
     model_name: str = "CambioML/open-parser"
     api_key: str = os.getenv("CAMBIO_API_KEY")
@@ -133,7 +121,6 @@ class OpenParserModelConfig(ModelConfig):
 
 @dataclass
 class LayoutModelConfig(ModelConfig):
-    """Layout Model Config Class."""
 
     model_name: str = "unstructuredio/yolo_x_layout"
     model_file: str = "yolox_l0.05.onnx"
@@ -143,7 +130,6 @@ class LayoutModelConfig(ModelConfig):
 
 @dataclass
 class BedrockModelConfig:
-    """Bedrock Model Config Class."""
 
     aws_region: str = ""
     aws_profile: str = "default"
@@ -153,13 +139,11 @@ class BedrockModelConfig:
     model_name: str = "anthropic.claude-v2"
     batch_size: int = 1
     model_server: str = "BedrockModelServer"
-    # TODO: Need to consider the best approach for handling model arguments
     model_kwargs: Dict[str, Any] = field(default_factory=lambda: {})
 
 
 @dataclass
 class SageMakerModelConfig:
-    """SageMaker Model Config Class."""
 
     endpoint_name: str
     model_type: str

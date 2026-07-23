@@ -1,4 +1,3 @@
-"""Extract Gmail flow."""
 
 from uniflow.constants import EXTRACT
 from uniflow.flow.flow import Flow
@@ -6,7 +5,6 @@ from uniflow.op.extract.load.gcp.workspace.gmail_op import GmailOp
 
 
 class ExtractGmailFlow(Flow):
-    """Extract Gmail Flow Class."""
 
     TAG = EXTRACT
 
@@ -22,12 +20,4 @@ class ExtractGmailFlow(Flow):
         )
 
     def run(self, nodes):
-        """Run Extract Gmail Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._gmail_op(nodes)
+        pass

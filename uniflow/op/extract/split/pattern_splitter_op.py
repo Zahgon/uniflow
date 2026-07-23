@@ -1,4 +1,3 @@
-"""Pattern splitter op."""
 
 import copy
 import re
@@ -9,7 +8,6 @@ from uniflow.op.op import Op
 
 
 class PatternSplitter(Op):
-    """Pattern Splitter Op Class"""
 
     default_separators = "\n\n|\n"
     default_min_chunk_size = 1

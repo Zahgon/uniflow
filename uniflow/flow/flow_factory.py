@@ -1,4 +1,3 @@
-"""Flow Factory Module."""
 
 from typing import Dict, List
 
@@ -6,7 +5,6 @@ from uniflow.constants import EXTRACT, RATER, TRANSFORM
 
 
 class FlowFactory:
-    """Flow Factory Class."""
 
     _flows = {EXTRACT: {}, TRANSFORM: {}, RATER: {}}
 
@@ -41,12 +39,4 @@ class FlowFactory:
 
     @classmethod
     def list(cls) -> Dict[str, List[str]]:
-        """List all registered flows.
-
-        Returns:
-            List[str]: List of registered flow names.
-        """
-        return {
-            subclass: list(subclass_dict.keys())
-            for subclass, subclass_dict in cls._flows.items()
-        }
+        pass

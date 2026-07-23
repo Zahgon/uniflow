@@ -1,4 +1,3 @@
-"""Model Op Module."""
 
 import copy
 import logging
@@ -13,7 +12,6 @@ logger.setLevel(logging.INFO)
 
 
 class ModelOp(Op):
-    """Model Op Class."""
 
     def __init__(self, name: str, model: AbsModel) -> None:
         """Model Op Constructor.

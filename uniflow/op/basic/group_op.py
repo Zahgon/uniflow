@@ -1,4 +1,3 @@
-"""Group operation module."""
 
 from typing import Any, Callable, Mapping, Optional, Sequence
 
@@ -8,7 +7,6 @@ from uniflow.op.prompt import Context
 
 
 class GroupOp(Op):
-    """Group Operation."""
 
     def __init__(
         self,
@@ -53,7 +51,6 @@ class GroupOp(Op):
         aggregated_summaries = self._fn(labels, summaries)
         sorted_labels = sorted(aggregated_summaries.keys())
 
-        # Exception handling for missing sections (no summaries are given such label)
         if self._given_fixed_labels:
             for label in self._given_fixed_labels:
                 if label not in sorted_labels:

@@ -1,4 +1,3 @@
-"""Extract md flow."""
 
 from typing import Sequence
 
@@ -11,7 +10,6 @@ from uniflow.op.extract.split.splitter_factory import SplitterOpsFactory
 
 
 class ExtractMarkdownFlow(Flow):
-    """Extract Markdown Flow Class."""
 
     TAG = EXTRACT
 
@@ -22,14 +20,4 @@ class ExtractMarkdownFlow(Flow):
         self._split_md_op = SplitterOpsFactory.get(splitter)
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Extract md Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_md_op(nodes)
-        nodes = self._split_md_op(nodes)
-        return nodes
+        pass

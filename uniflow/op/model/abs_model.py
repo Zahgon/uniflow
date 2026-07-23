@@ -1,4 +1,3 @@
-"""Abstract class for processors."""
 
 import logging
 from typing import Any, Dict, List
@@ -12,7 +11,6 @@ logger.setLevel(logging.INFO)
 
 
 class AbsModel:
-    """Abstract class for model."""
 
     def __init__(
         self,
@@ -29,10 +27,8 @@ class AbsModel:
         self._model_server = model_server_cls(prompt_template, model_config)
         self._prompt_template = prompt_template
         self._num_samples = 1
-        # for Huggingface model
         if "num_return_sequences" in model_config:
             self._num_samples = model_config["num_return_sequences"]
-        # for OpenAI model
         elif "num_call" in model_config:
             self._num_samples = model_config["num_call"]
 
@@ -59,20 +55,4 @@ class AbsModel:
         raise NotImplementedError("Deserialize method not implemented.")
 
     def run(self, data: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Run model.
-
-        Args:
-            data (List[Dict[str, Any]]): Data to run.
-
-        Returns:
-            List[Dict[str, Any]]: Output data.
-        """
-        serialized_data = self._serialize(data)
-        for i in range(MAX_ATTEMPTS):
-            data = self._model_server(serialized_data)
-            data = self._deserialize(data)
-            if ERROR_LIST not in data:
-                break
-            logger.info("Attempt %s failed, retrying...", i + 1)
-
-        return data
+        pass

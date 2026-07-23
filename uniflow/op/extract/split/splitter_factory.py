@@ -1,4 +1,3 @@
-"""Splitter Factory Module."""
 
 from typing import Dict, List
 
@@ -15,7 +14,6 @@ from uniflow.op.extract.split.recursive_character_splitter import (
 
 
 class SplitterOpsFactory:
-    """Splitter Ops Factory Class."""
 
     SPLITTERS = {
         PARAGRAPH_SPLITTER: PatternSplitter,
@@ -45,9 +43,4 @@ class SplitterOpsFactory:
 
     @classmethod
     def list(cls) -> Dict[str, List[str]]:
-        """List all registered splitters.
-
-        Returns:
-            List[str]: List of registered splitters names.
-        """
-        return list(SplitterOpsFactory.SPLITTERS.keys())
+        pass

@@ -1,4 +1,3 @@
-"""Model Flow Module."""
 
 from typing import Any, Dict, Sequence
 
@@ -11,7 +10,6 @@ from uniflow.op.prompt import PromptTemplate
 
 
 class OpenAIModelFlow(Flow):
-    """OpenAI Model Flow Class."""
 
     def __init__(
         self,
@@ -41,18 +39,9 @@ class OpenAIModelFlow(Flow):
         )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._model_op(nodes)
+        pass
 
 
 class TransformOpenAIFlow(OpenAIModelFlow):
-    """Transform OpenAI Flow Class."""
 
     TAG = TRANSFORM

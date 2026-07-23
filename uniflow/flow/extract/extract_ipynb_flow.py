@@ -1,4 +1,3 @@
-"""Extract ipynb flow."""
 
 from typing import Sequence
 
@@ -9,7 +8,6 @@ from uniflow.op.extract.load.ipynb_op import ExtractIpynbOp, ProcessIpynbOp
 
 
 class ExtractIpynbFlow(Flow):
-    """Extract ipynb Flow Class."""
 
     TAG = EXTRACT
 
@@ -20,14 +18,4 @@ class ExtractIpynbFlow(Flow):
         self._process_ipynb_op = ProcessIpynbOp(name="process_ipynb_op")
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Extract ipynb Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_ipynb_op(nodes)
-        nodes = self._process_ipynb_op(nodes)
-        return nodes
+        pass

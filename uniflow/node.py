@@ -1,10 +1,8 @@
-""" Node module for uniflow."""
 
 from typing import Any, Mapping, Optional, Sequence
 
 
 class Node:
-    """Node class for uniflow."""
 
     def __init__(
         self,
@@ -33,80 +31,35 @@ class Node:
 
     @property
     def name(self):
-        """Name of the node."""
-        return self._name
+        pass
 
     @property
     def value_dict(self):
-        """Value dictionary of the node."""
-        return self._value_dict
+        pass
 
     @property
     def is_end(self):
-        """Whether the node is end node or not."""
-        return self._is_end
+        pass
 
     @property
     def prev_nodes(self):
-        """Previous nodes of the node."""
-        return self._prev_nodes
+        pass
 
     @property
     def next_nodes(self):
-        """Next nodes of the node."""
-        return self._next_nodes
+        pass
 
     def add_next_node(self, node: "Node"):
-        """Add next node to the node.
-
-        Args:
-            node (Node): Next node to be added.
-        """
-        self._next_nodes.append(node)
+        pass
 
     def add_prev_node(self, node: "Node"):
-        """Add previous node to the node.
-
-        Args:
-            node (Node): Previous node to be added.
-        """
-        self._prev_nodes.append(node)
+        pass
 
     def get_all(
         self,
         visited: Optional[Sequence["Node"]] = None,
     ) -> Sequence["Node"]:
-        """Get all nodes connected to the node.
-
-        Args:
-            visited (Optional[Sequence["Node"]]): Visited nodes.
-
-        Returns:
-            Sequence["Node"]: All nodes connected to the node.
-        """
-        if visited is None:
-            visited = set()
-        if self._name in visited:
-            return []
-        visited.add(self._name)
-        nodes = [self]
-        for node in self._next_nodes:
-            nodes += node.get_all(visited)
-        return nodes
+        pass
 
     def flatten(self) -> Sequence[Mapping[str, Any]]:
-        """Flatten the node.
-
-        Returns:
-            Sequence[Mapping[str, Any]]: Flattened node.
-        """
-        return [
-            {
-                "name": node.name,
-                "value_dict": node.value_dict,
-                "prev_nodes": [n.name for n in node.prev_nodes],
-                "next_nodes": [n.name for n in node.next_nodes],
-                "is_end": node.is_end,
-            }
-            for node in self.get_all()
-        ]
+        pass

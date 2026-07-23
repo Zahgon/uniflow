@@ -1,4 +1,3 @@
-"""S3 Op Class."""
 
 import copy
 import logging
@@ -12,7 +11,6 @@ logger = logging.getLogger(__name__)
 
 
 class ExtractS3Op(Op):
-    """Op to download a file from s3."""
 
     LOCAL_FILE_PATH = "/tmp/aws/s3"
 
@@ -37,7 +35,6 @@ class ExtractS3Op(Op):
         output_nodes = []
         for node in nodes:
             value_dict = copy.deepcopy(node.value_dict)
-            # create local file path if not exists
             logger.info(
                 "Downloading file from s3://%s/%s to %s",
                 value_dict["bucket"],

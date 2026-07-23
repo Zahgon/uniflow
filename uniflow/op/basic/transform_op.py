@@ -1,4 +1,3 @@
-"""Transform operation module."""
 
 from typing import Any, Callable, Mapping, Sequence
 
@@ -7,7 +6,6 @@ from uniflow.op.op import Op
 
 
 class TransformOp(Op):
-    """Transform Operation."""
 
     def __init__(
         self,

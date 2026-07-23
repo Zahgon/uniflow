@@ -1,4 +1,3 @@
-"""Extract HTML op."""
 
 import copy
 from typing import List, Sequence
@@ -20,7 +19,6 @@ SECTION_TAGS: List[str] = ["div", "pre"]
 
 
 class ExtractHTMLOp(Op):
-    """Extract HTML Op Class."""
 
     def __init__(self, name: str) -> None:
         try:
@@ -66,104 +64,16 @@ class ExtractHTMLOp(Op):
         return output_nodes
 
     def _is_container(self, tag_elem):
-        """Checks if a tag is a container that also happens to contain text.
-
-        Example
-        -------
-        <div>Hi, this is a container
-            <span>This is a text span in container</span>
-        </div>
-        """
-        if tag_elem.name not in (SECTION_TAGS + ["body"]) or len(tag_elem) == 0:
-            return False
-
-        return True
+        pass
 
     def _parse_html_from_element(self, text: str) -> str:
-        """Parse html from element by rules.
-
-        Args:
-            text (str): Raw html text.
-
-        Returns:
-            str: Parsed html text.
-        """
-        soup = self._beautiful_soup_parser(text, "html.parser")
-
-        ret, descendanttag_elems = [], []
-        for tag_elem in soup.body.descendants:
-            tmp = ""
-
-            # Prevent repeat tag
-            if tag_elem in descendanttag_elems:
-                continue
-
-            # Text tag
-            if tag_elem.name in (TEXT_TAGS + HEADING_TAGS + TEXTBREAK_TAGS):
-                if len(list(tag_elem.children)) == 0:
-                    continue
-
-                descendanttag_elems = list(tag_elem.descendants)
-
-                tmp = (" ").join(
-                    [
-                        p.replace("\n", " ")
-                        for p in tag_elem.stripped_strings
-                        if p.strip() != ""
-                    ]
-                )
-
-            # Container
-            elif self._is_container(tag_elem):
-                # Container without text
-                # E.g. <div><span>aaa</span<div>
-                if (tag_elem.string is None or tag_elem.string.strip() == "") and len(
-                    list(tag_elem.children)
-                ) > 0:
-                    # descendanttag_elems = list(tag_elem.children)
-                    continue
-
-                # Container with text
-                # E.g. <div>aaa<span>bbb</div>
-                else:
-                    descendanttag_elems = list(tag_elem.descendants)
-
-                    tmp = ("\n").join(
-                        [p for p in tag_elem.stripped_strings if p.strip() != ""]
-                    )
-
-            # Merge table and list text
-            elif tag_elem.name in (TABLE_TAGS + LIST_TAGS):
-                tmp = ("\n").join(tag_elem.stripped_strings)
-                descendanttag_elems = list(tag_elem.descendants)
-
-            # Filter short content
-            if tmp and tmp.strip() != "" and len(tmp.split(" ")) > 1:
-                ret.append(tmp)
-
-        return ("\n\n").join(ret)
+        pass
 
     def _parse_html(self, text: str) -> str:
-        """Function Parse Html.
-
-        Args:
-            text (str): Raw html text.
-
-        Returns:
-            str: Parsed html text.
-        """
-        soup = self._beautiful_soup_parser(text, "html.parser")
-
-        if soup.title:
-            title = str(soup.title.string) + "\n\n"
-        else:
-            title = ""
-
-        return title + "\n\n".join(soup.body.stripped_strings)
+        pass
 
 
 class ProcessHTMLOp(Op):
-    """Process HTML Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.

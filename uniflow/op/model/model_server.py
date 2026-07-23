@@ -1,6 +1,3 @@
-"""
-All Model Servers including ModelServerFactory, AbsModelServer.
-"""
 
 import logging
 from typing import Any, Dict, List
@@ -9,13 +6,9 @@ from uniflow.op.prompt import PromptTemplate
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
-###############################################################################
-#                             All Model Servers                               #
-###############################################################################
 
 
 class ModelServerFactory:
-    """Model Server Factory."""
 
     _servers = {}
 
@@ -49,16 +42,10 @@ class ModelServerFactory:
 
     @classmethod
     def list(cls):
-        """List all registered model servers.
-
-        Returns:
-            List[str]: List of registered model server names.
-        """
-        return list(cls._servers.keys())
+        pass
 
 
 class AbsModelServer:
-    """Abstract Model Server Class."""
 
     def __init_subclass__(cls):
         """Register model server.

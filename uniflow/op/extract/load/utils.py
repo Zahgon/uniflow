@@ -1,4 +1,3 @@
-"""Defines a function to read files from Amazon S3, URLs, or local paths in text or binary mode."""
 
 
 def read_file(source: str, mode: str = "r"):
@@ -32,7 +31,6 @@ def read_file(source: str, mode: str = "r"):
             "Unsupported mode. Use 'r' for text mode or 'rb' for binary mode."
         )
 
-    # Read file from S3
     if source.startswith("s3://"):
         try:
             import boto3  # pylint: disable=import-outside-toplevel
@@ -47,24 +45,19 @@ def read_file(source: str, mode: str = "r"):
         data = obj["Body"].read()
         return data.decode() if mode == "r" else data
 
-    # Read file from URL
     if source.startswith("http://") or source.startswith("https://"):
         import requests  # pylint: disable=import-outside-toplevel
 
-        # Create a session object
         session = requests.Session()
 
-        # Optionally set headers to mimic a browser request
         session.headers.update(
             {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
             }
         )
 
-        # Use the session to make a request
         response = session.get(source, timeout=300)
 
-        # Check if the request was successful
         response.raise_for_status()
 
         content_type = response.headers.get("Content-Type", "")
@@ -73,6 +66,5 @@ def read_file(source: str, mode: str = "r"):
 
         return response.text if mode == "r" else response.content
 
-    # Read file from local filesystem
     with open(source, mode, encoding="utf-8") as file:
         return file.read()

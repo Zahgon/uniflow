@@ -1,4 +1,3 @@
-"""Constants for the op model."""
 
 RESPONSE = "response"
 ERROR = "error"

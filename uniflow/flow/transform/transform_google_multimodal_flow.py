@@ -1,4 +1,3 @@
-"""Model Flow Module."""
 
 from typing import Any, Dict, Sequence
 
@@ -11,7 +10,6 @@ from uniflow.op.prompt import PromptTemplate
 
 
 class GoogleMultiModalModelFlow(Flow):
-    """Google MultiModal Model Flow Class."""
 
     def __init__(
         self,
@@ -34,18 +32,9 @@ class GoogleMultiModalModelFlow(Flow):
         )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._model_op(nodes)
+        pass
 
 
 class TransformGoogleMultiModalModelFlow(GoogleMultiModalModelFlow):
-    """Transform Google Flow Class."""
 
     TAG = TRANSFORM

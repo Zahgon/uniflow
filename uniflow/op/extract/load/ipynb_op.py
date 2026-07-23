@@ -1,4 +1,3 @@
-"""Extract txt op."""
 
 import copy
 from typing import Sequence
@@ -8,7 +7,6 @@ from uniflow.op.op import Op
 
 
 class ExtractIpynbOp(Op):
-    """Extract ipynb Op Class."""
 
     def __init__(self, name: str) -> None:
         try:
@@ -52,7 +50,6 @@ class ExtractIpynbOp(Op):
 
 
 class ProcessIpynbOp(Op):
-    """Process ipynb Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.

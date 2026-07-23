@@ -9,7 +9,6 @@ from uniflow.op.prompt import PromptTemplate
 
 
 class TransformLMQGFlow(Flow):
-    """LMQG Transform Flow Class."""
 
     TAG = TRANSFORM
 
@@ -34,12 +33,4 @@ class TransformLMQGFlow(Flow):
         )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._model_op(nodes)
+        pass

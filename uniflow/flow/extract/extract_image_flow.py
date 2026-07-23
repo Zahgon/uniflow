@@ -1,4 +1,3 @@
-"""Extract Image Flow."""
 
 from typing import Any, Dict, Sequence
 
@@ -12,7 +11,6 @@ from uniflow.op.model.cv.model import CvModel
 
 
 class ExtractImageFlow(Flow):
-    """Extract Image Flow Class."""
 
     TAG = EXTRACT
 
@@ -38,15 +36,4 @@ class ExtractImageFlow(Flow):
         self._split_op = SplitterOpsFactory.get(splitter)
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_image_op(nodes)
-        nodes = self._process_image_op(nodes)
-        nodes = self._split_op(nodes)
-        return nodes
+        pass

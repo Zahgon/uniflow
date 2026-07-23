@@ -1,4 +1,3 @@
-"""Op module for uniflow."""
 
 import abc
 from typing import Sequence
@@ -8,7 +7,6 @@ from uniflow.node import Node
 
 
 class OpScope:
-    """Op scope class for uniflow."""
 
     def __init__(self, name: str) -> None:
         """Op scope class constructor for uniflow.
@@ -28,7 +26,6 @@ class OpScope:
 
 
 class Op(abc.ABC):
-    """Op class for uniflow."""
 
     def __init__(self, name: str) -> None:
         """Constructor of op class for uniflow.
@@ -40,21 +37,16 @@ class Op(abc.ABC):
         self._count = 0
 
     def clear_count(self) -> None:
-        """Clear count of the op."""
-        self._count = 0
+        pass
 
     def _increase_count(self) -> None:
-        """Increase count of the op."""
-        self._count += 1
+        pass
 
     def name(self) -> str:
-        """Name of the op."""
-        return self._scope_name
+        pass
 
     def unique_name(self) -> str:
-        """Unique name of the op."""
-        self._increase_count()
-        return f"{self._scope_name}_{self._count}"
+        pass
 
     @abc.abstractmethod
     def __call__(self, *args: Sequence[Node]) -> Sequence[Node]:

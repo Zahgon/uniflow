@@ -1,4 +1,3 @@
-"""Extract txt flow."""
 
 from typing import Any, Dict, Sequence
 
@@ -10,7 +9,6 @@ from uniflow.op.extract.split.splitter_factory import SplitterOpsFactory
 
 
 class ExtractTxtFlow(Flow):
-    """Extract txt Flow Class."""
 
     TAG = EXTRACT
 
@@ -21,14 +19,4 @@ class ExtractTxtFlow(Flow):
         self._split_op = SplitterOpsFactory.get(splitter_config)
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Extract txt Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        nodes = self._extract_txt_op(nodes)
-        nodes = self._split_op(nodes)
-        return nodes
+        pass

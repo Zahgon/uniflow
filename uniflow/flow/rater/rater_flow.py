@@ -1,4 +1,3 @@
-"""Classify flow for single point auto-rater."""
 
 from typing import Any, Dict, Sequence
 
@@ -15,7 +14,6 @@ from uniflow.op.prompt import PromptTemplate
 
 
 class RaterFlow(Flow):
-    """Rater Classification Flow."""
 
     TAG = RATER
 
@@ -44,9 +42,6 @@ class RaterFlow(Flow):
                     label2score=label2score,
                 )
             else:
-                # Huggingface json formatted LLM rater
-                # will format the response into a json object
-                # after the response is returned from the model server.
                 model = HuggingfaceJsonFormattedLLMRater(
                     prompt_template=prompt_template,
                     model_config=model_config,
@@ -64,12 +59,4 @@ class RaterFlow(Flow):
         )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._model_op(nodes)
+        pass

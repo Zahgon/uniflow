@@ -1,4 +1,3 @@
-"""Flow class."""
 
 import copy
 import logging
@@ -12,7 +11,6 @@ logger = logging.getLogger(__name__)
 
 
 class Flow:
-    """Flow class."""
 
     def __init_subclass__(cls) -> None:
         """Initialize subclass."""
@@ -39,47 +37,13 @@ class Flow:
 
     @property
     def root(self) -> Node:
-        """Return root node.
-
-        Returns:
-            Node: Root node.
-        """
-        return self._root
+        pass
 
     def _enter(self, value_dict: Mapping[str, Any]) -> Sequence[Node]:
-        """Enter flow.
-
-        Args:
-            value_dict (Mapping[str, Any]): Input value dict.
-
-        Returns:
-            Sequence[Node]: Nodes.
-        """
-        value_dict = copy.deepcopy(value_dict)
-        self._root = Node(name=constants.ROOT_NAME, value_dict=value_dict)
-        return [self._root]
+        pass
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes.
-
-        Returns:
-            Sequence[Node]: Nodes.
-        """
-        return nodes
+        pass
 
     def _exit(self, nodes) -> Mapping[str, Any]:
-        """Exit flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes.
-
-        Returns:
-            Mapping[str, Any]: Output value dict.
-        """
-        return {
-            constants.OUTPUT_NAME: [copy.deepcopy(node.value_dict) for node in nodes],
-            constants.ROOT_NAME: self._root,
-        }
+        pass

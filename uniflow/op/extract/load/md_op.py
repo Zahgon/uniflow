@@ -1,4 +1,3 @@
-"""Extract txt op."""
 
 import copy
 import re
@@ -9,7 +8,6 @@ from uniflow.op.op import Op
 
 
 class ExtractMarkdownOp(Op):
-    """Extract markdown Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.
@@ -40,7 +38,6 @@ class ExtractMarkdownOp(Op):
 
 
 class ProcessMarkdownOp(Op):
-    """Process markdown Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run Model Op.

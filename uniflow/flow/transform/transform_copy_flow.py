@@ -1,4 +1,3 @@
-"""Flow class."""
 
 from typing import Any, Dict, Sequence
 
@@ -10,10 +9,6 @@ from uniflow.op.prompt import PromptTemplate
 
 
 class TransformCopyFlow(Flow):
-    """Copy flow class.
-
-    This is a demo flow does nothing but copy the input nodes.
-    """
 
     TAG = TRANSFORM
 
@@ -27,12 +22,4 @@ class TransformCopyFlow(Flow):
         super().__init__()
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run CopyFlow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        return self._copy_op(nodes)
+        pass

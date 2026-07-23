@@ -1,4 +1,3 @@
-"""All CV Model Servers including NougatModelServer, LayoutModelServer, LlamaParseModelServer."""
 
 import logging
 import re
@@ -16,18 +15,13 @@ from uniflow.op.prompt import PromptTemplate
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
-###############################################################################
-#                             All CV Model Servers                            #
-###############################################################################
 
 
 class NougatModelServer(AbsModelServer):
-    """Nougat Model Server Class."""
 
     def __init__(
         self, prompt_template: PromptTemplate, model_config: Dict[str, Any]
     ) -> None:
-        # import in class level to avoid installing nougat package
         try:
             import torch
             from transformers import NougatProcessor, VisionEncoderDecoderModel
@@ -50,26 +44,10 @@ class NougatModelServer(AbsModelServer):
         self.model = self.model.eval()
 
     def _preprocess(self, data: str) -> List[str]:
-        """Preprocess data.
-
-        Args:
-            data (List[str]): Data to preprocess.
-
-        Returns:
-            List[str]: Preprocessed data.
-        """
-        return data
+        pass
 
     def _postprocess(self, data: List[str]) -> List[str]:
-        """Postprocess data.
-
-        Args:
-            data (List[str]): Data to postprocess.
-
-        Returns:
-            List[str]: Postprocessed data.
-        """
-        return [d["generated_text"] for output_list in data for d in output_list]
+        pass
 
     def __call__(self, data: List[str]) -> List[str]:
         """Run model.
@@ -131,7 +109,6 @@ class NougatModelServer(AbsModelServer):
 
 
 class LayoutModelServer(AbsModelServer):
-    """Layout Model Server Class."""
 
     def __init__(
         self, prompt_template: PromptTemplate, model_config: Dict[str, Any]
@@ -155,26 +132,10 @@ class LayoutModelServer(AbsModelServer):
         )
 
     def _preprocess(self, data: str) -> List[str]:
-        """Preprocess data.
-
-        Args:
-            data (List[str]): Data to preprocess.
-
-        Returns:
-            List[str]: Preprocessed data.
-        """
-        return data
+        pass
 
     def _postprocess(self, data: List[str]) -> List[str]:
-        """Postprocess data.
-
-        Args:
-            data (List[str]): Data to postprocess.
-
-        Returns:
-            List[str]: Postprocessed data.
-        """
-        return [d["generated_text"] for output_list in data for d in output_list]
+        pass
 
     def __call__(self, data: List[str]) -> List[str]:
         """Run model.
@@ -271,7 +232,6 @@ class LayoutModelServer(AbsModelServer):
 
 
 class LlamaParseModelServer(AbsModelServer):
-    """Llama Parse Model Server"""
 
     def __init__(
         self, prompt_template: PromptTemplate, model_config: Dict[str, Any]
@@ -290,26 +250,10 @@ class LlamaParseModelServer(AbsModelServer):
             ) from exc
 
     def _preprocess(self, data: str) -> List[str]:
-        """Preprocess data.
-
-        Args:
-            data (List[str]): Data to preprocess.
-
-        Returns:
-            List[str]: Preprocessed data.
-        """
-        return data
+        pass
 
     def _postprocess(self, data: List[str]) -> List[str]:
-        """Postprocess data.
-
-        Args:
-            data (List[str]): Data to postprocess.
-
-        Returns:
-            List[str]: Postprocessed data.
-        """
-        return data
+        pass
 
     def __call__(self, data: List[str]) -> List[str]:
         """Run model.
@@ -337,14 +281,12 @@ class LlamaParseModelServer(AbsModelServer):
                 result = parser.load_data(pdf)
                 out.append(result[0].text)
         else:
-            # TODO: implement async
             raise NotImplementedError("llamaparse async not yet implemeneted")
 
         return out
 
 
 class OpenParserModelServer(AbsModelServer):
-    """Open-parser Model Server"""
 
     def __init__(
         self, prompt_template: PromptTemplate, model_config: Dict[str, Any]
@@ -363,26 +305,10 @@ class OpenParserModelServer(AbsModelServer):
             ) from exc
 
     def _preprocess(self, data: str) -> List[str]:
-        """Preprocess data.
-
-        Args:
-            data (List[str]): Data to preprocess.
-
-        Returns:
-            List[str]: Preprocessed data.
-        """
-        return data
+        pass
 
     def _postprocess(self, data: List[str]) -> List[str]:
-        """Postprocess data.
-
-        Args:
-            data (List[str]): Data to postprocess.
-
-        Returns:
-            List[str]: Postprocessed data.
-        """
-        return data
+        pass
 
     def __call__(self, data: List[str]) -> List[str]:
         """Run model.
@@ -407,7 +333,6 @@ class OpenParserModelServer(AbsModelServer):
 
 
 class UnstructuredModelServer(AbsModelServer):
-    """Unstructured Model Server"""
 
     def __init__(
         self, prompt_template: PromptTemplate, model_config: Dict[str, Any]
@@ -426,26 +351,10 @@ class UnstructuredModelServer(AbsModelServer):
             ) from exc
 
     def _preprocess(self, data: str) -> List[str]:
-        """Preprocess data.
-
-        Args:
-            data (List[str]): Data to preprocess.
-
-        Returns:
-            List[str]: Preprocessed data.
-        """
-        return data
+        pass
 
     def _postprocess(self, data: List[str]) -> List[str]:
-        """Postprocess data.
-
-        Args:
-            data (List[str]): Data to postprocess.
-
-        Returns:
-            List[str]: Postprocessed data.
-        """
-        return data
+        pass
 
     def __call__(self, data: List[str]) -> List[str]:
         """Run model.

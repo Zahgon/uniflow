@@ -1,4 +1,3 @@
-"""Paper Comparison OpenAI Model Flow Module."""
 
 import re
 from typing import Any, Dict, Sequence
@@ -15,7 +14,6 @@ from uniflow.op.prompt import Context, PromptTemplate
 
 
 class OpenAIComparisonFlow(Flow):
-    """OpenAI Model Flow Class."""
 
     def __init__(
         self,
@@ -28,7 +26,6 @@ class OpenAIComparisonFlow(Flow):
             prompt_template (PromptTemplate): Guided prompt template.
             model_config (Dict[str, Any]): Model config.
         """
-        # TODO: Refactoring needed to make model_op output Context format. Need to keep it in Context format and only convert back to dictionary format before exiting Flow
         super().__init__()
         if model_config["response_format"]["type"] == "json_object":
             model = JsonLmModel(
@@ -41,13 +38,11 @@ class OpenAIComparisonFlow(Flow):
                 model_config=model_config,
             )
 
-        # Expand list of nodes to two or more nodes
         self._expand_from_papers = ExpandOp(
             name="expand_to_paper_node_from_nodes",
             fn=lambda x: [[x[0][i]] for i in range(len(x[0]))],
         )
 
-        # Split into chunks
         self._expand_to_chunks = ExpandOp(
             name="split_to_chunks",
             fn=lambda markdown_content: [
@@ -57,8 +52,6 @@ class OpenAIComparisonFlow(Flow):
             ],
         )
 
-        # TODO: Refactoring needed to make model_op output Context format
-        # Add label
         label_prompt_template = PromptTemplate(
             instruction="""
             Assume you're a research scientist and are reading a research paper. You must classify it to be exactly one of the categories below, no extra wording. Classify the paragraph to be one of following catgeories:
@@ -104,8 +97,6 @@ class OpenAIComparisonFlow(Flow):
             ),
         )
 
-        # TODO: Refactoring needed to make model_op output Context format
-        # Summarize
         summary_prompt_template = PromptTemplate(
             instruction="""
             Assume you're a research scientist and are reading a research paper. 
@@ -121,7 +112,6 @@ class OpenAIComparisonFlow(Flow):
             ),
         )
 
-        # Group summaries by label
         self._group = GroupOp(
             name="summaries_groupby_labels",
             preprocss_fn=lambda nodes_1, nodes_2: [
@@ -145,7 +135,6 @@ class OpenAIComparisonFlow(Flow):
             ],
         )
 
-        # Reduce pair chunks from each paper into list of nodes
         self._reduce_op = ReduceOp(
             name="reduce_to_pairs",
             fn=lambda list1, list2: [
@@ -154,7 +143,6 @@ class OpenAIComparisonFlow(Flow):
             ],
         )
 
-        # Compare
         compare_prompt_template = PromptTemplate(
             instruction="""
             Assume you're a research scientist and are reading two research papers. Ignore insignificant and minor details such as emails.
@@ -171,42 +159,9 @@ class OpenAIComparisonFlow(Flow):
         )
 
     def run(self, nodes: Sequence[Node]) -> Sequence[Node]:
-        """Run Model Flow.
-
-        Args:
-            nodes (Sequence[Node]): Nodes to run.
-
-        Returns:
-            Sequence[Node]: Nodes after running.
-        """
-        paper1_node, paper2_node = self._expand_from_papers(nodes[0])
-
-        paper1_node_chunks = self._expand_to_chunks(paper1_node)
-        paper2_node_chunks = self._expand_to_chunks(paper2_node)
-
-        paper1_node_chunks_labels = self._model_label(paper1_node_chunks)
-        paper1_node_chunks_summaries = self._model_summary(paper1_node_chunks)
-
-        paper2_node_chunks_labels = self._model_label(paper2_node_chunks)
-        paper2_node_chunks_summaries = self._model_summary(paper2_node_chunks)
-
-        paper1_node_grouped = self._group(
-            paper1_node_chunks_labels, paper1_node_chunks_summaries
-        )
-        paper2_node_grouped = self._group(
-            paper2_node_chunks_labels, paper2_node_chunks_summaries
-        )
-
-        combined_nodes = []
-        for node_1, node_2 in zip(paper1_node_grouped, paper2_node_grouped):
-            combined_nodes.append(self._reduce_op([(node_1, node_2)])[0])
-
-        # TODO: add a model to fine fune overall comparison if needed
-
-        return self._model_compare(combined_nodes)
+        pass
 
 
 class TransformComparisonOpenAIFlow(OpenAIComparisonFlow):
-    """Transform Comparison OpenAI Flow Class."""
 
     TAG = TRANSFORM

@@ -1,4 +1,3 @@
-"""Model Op Module."""
 
 import copy
 import re
@@ -10,7 +9,6 @@ from uniflow.op.op import Op
 
 
 class ExtractImageOp(Op):
-    """Process Image Op Class."""
 
     def __init__(self, name: str, model: AbsModel) -> None:
         """Process PDF Op Constructor.
@@ -47,7 +45,6 @@ class ExtractImageOp(Op):
 
 
 class ProcessImageOp(Op):
-    """Process Image Op Class."""
 
     def __call__(self, nodes: Sequence[Node]) -> Sequence[Node]:
         """Run markdown Op .
